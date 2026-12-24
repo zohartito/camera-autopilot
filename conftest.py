@@ -3,6 +3,7 @@ import importlib.util
 import os
 import sys
 import threading
+from collections import Counter
 from pathlib import Path
 import time
 import warnings
@@ -10,6 +11,55 @@ import warnings
 import pytest
 
 pytest_plugins = ["pytester"]  # tests/test_thread_hygiene.py runs the guard in a child session
+
+# CI runs the suite in parts side by side: `bash scripts/test_safe.sh --test-part=i/n` keeps
+# part i (from 0) of n. Each file stays whole in one part, and the parts together hold every
+# collected test. Seconds per file from a full run on 2026-12-24; other files are estimated
+# from their test count. These numbers only balance the parts, never decide what runs.
+SLOW_FILE_SECONDS = {
+    "backend/test_hdr_recovery_motion.py": 62,
+    "tests/test_test_ratchet.py": 34,
+    "tests/test_crowd_clear_regions.py": 32,
+    "tests/test_panorama.py": 32,
+    "tests/test_runtime_split.py": 20,
+    "tests/test_crowd_stop_when_clean.py": 17,
+    "tests/test_manifest_budget.py": 15,
+    "tests/test_focus_bracket.py": 10,
+    "tests/test_panorama_session.py": 10,
+    "tests/test_cm5_bringup.py": 10,
+}
+SECONDS_PER_OTHER_TEST = 0.05
+
+
+def split_files(test_counts, parts):
+    """{file: part}: slowest file first, each onto the part with the least time so far."""
+    weight = {path: SLOW_FILE_SECONDS.get(path, count * SECONDS_PER_OTHER_TEST)
+              for path, count in test_counts.items()}
+    loads = [0.0] * parts
+    assignment = {}
+    for path in sorted(weight, key=lambda path: (-weight[path], path)):
+        assignment[path] = loads.index(min(loads))
+        loads[assignment[path]] += weight[path]
+    return assignment
+
+
+def pytest_addoption(parser):
+    parser.addoption("--test-part", default=None, metavar="I/N",
+                     help="run only part I (from 0) of N; files are never split")
+
+
+def pytest_collection_modifyitems(config, items):
+    spec = config.getoption("--test-part")
+    if spec is None:
+        return
+    index, _, total = spec.partition("/")
+    if not (index.isdigit() and total.isdigit() and int(index) < int(total)):
+        raise pytest.UsageError(f"--test-part must be I/N with 0 <= I < N, got {spec!r}")
+    file_of = {item: item.nodeid.split("::", 1)[0] for item in items}
+    assignment = split_files(Counter(file_of.values()), int(total))
+    keep = [item for item in items if assignment[file_of[item]] == int(index)]
+    config.hook.pytest_deselected(items=[item for item in items if assignment[file_of[item]] != int(index)])
+    items[:] = keep
 
 # Product worker threads by name prefix: server.py keep-alive, the session-job executor and its
 # timers, the IMU reader, the web handheld listener and the handheld recommendation worker.
