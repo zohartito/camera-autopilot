@@ -232,7 +232,7 @@ def test_ios_swiftui_entry_point_hosts_the_plugin_controller() -> None:
     assert "bridge?.registerPluginInstance(AutopilotMediaPlugin())" in delegate
     assert "@UIApplicationMain" not in delegate and "@main" not in delegate
     assert "class AppDelegate: NSObject, UIApplicationDelegate" in delegate
-    assert "openURLContexts" not in scene + delegate
+    assert "func scene(" not in scene + delegate  # URL handlers here would starve .onOpenURL
     assert "UISceneStoryboardFile" not in plist and "UIMainStoryboardFile" not in plist
     assert not (IOS_APP / "Base.lproj" / "Main.storyboard").exists()
     assert "Main.storyboard" not in project

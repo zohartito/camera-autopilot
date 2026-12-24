@@ -5,6 +5,14 @@ Camera Autopilot web application. Each shell loads the FastAPI-served UI and
 keeps relative API requests on the same backend origin. It does not duplicate
 the product UI.
 
+## Requirements
+
+Capacitor 9.2.1 needs **Node 24 or newer** for every `npm` and `npx cap`
+command here, Xcode 27 or newer with an iOS 16.0 deployment floor, and Android
+Studio 2026.1.4 or newer (AGP 9.4.1, Gradle 9.8.2, JDK 21, compile and target
+SDK 37). GitHub CI does not install Node or build either native project;
+`scripts/test_safe.sh` only checks these files statically.
+
 ## Backend host
 
 There is no checked-in placeholder host. Resolution order is:
@@ -88,7 +96,7 @@ forwarding to `http://127.0.0.1:8000`.
 
 In Xcode, select the `App` target, choose an Apple Developer Team under
 Signing & Capabilities, choose the attached iPhone, and press Run. The bundle
-identifier is `com.zohar.autopilot`; the deployment floor is iOS 15.
+identifier is `com.zohar.autopilot`; the deployment floor is iOS 16.
 
 ## Product UI
 
@@ -100,7 +108,7 @@ that web UI changes.
 
 ## Android
 
-The committed project is `android/`, Capacitor **8.6.2**, minSdk **29**. Custom
+The committed project is `android/`, Capacitor **9.2.1**, minSdk **29**, target SDK **37**. Custom
 `AutopilotMedia` (`savePhoto` / `sharePhoto` / `safeArea`) matches the iOS
 plugin: MediaStore insert of the **original JPEG bytes**, `ACTION_SEND` +
 FileProvider, `WindowInsetsCompat`. Do not add `@capacitor/share` or
@@ -111,6 +119,17 @@ cd mobile
 npm test
 npm run sync -- android
 ```
+
+**Android 17 local network.** Target SDK 37 blocks local-network hosts, including
+the backend page itself, until the app holds `ACCESS_LOCAL_NETWORK`. `MainActivity`
+asks for it at first launch (Android calls it "Nearby devices") and reloads the
+page once it is allowed. If it was denied, the page shows
+`net::ERR_LOCAL_NETWORK_PERMISSION_MISSING`; allow it under Settings > Apps >
+Autopilot > Permissions > Nearby devices.
+
+Keep `server.cleartext` false in `capacitor.config.js`: Capacitor 9 sync turns it
+into cleartext for every host in `network_security_config.xml`. Loopback HTTP is
+already allowed there.
 
 **Emulator (loopback HTTP, not a physical receipt).** Keep
 `http://127.0.0.1:8000` and reverse the backend port; do not switch the origin
