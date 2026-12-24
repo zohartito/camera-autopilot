@@ -1,6 +1,6 @@
 """Pin the committed Android gradle-wrapper.jar to Gradle's published checksum. No Gradle, network or device.
 
-Official values were read from services.gradle.org on 2026-09-27; the URLs are recorded below.
+Official values were read from services.gradle.org on 2026-12-24 (Capacitor 9); the URLs are recorded below.
 A swapped jar, or a version bump without re-pinning both checksums, fails here.
 """
 
@@ -11,11 +11,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WRAPPER = ROOT / "mobile" / "android" / "gradle" / "wrapper"
-GRADLE_VERSION = "8.14.3"
-# https://services.gradle.org/distributions/gradle-8.14.3-wrapper.jar.sha256
-OFFICIAL_WRAPPER_JAR_SHA256 = "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
-# https://services.gradle.org/distributions/gradle-8.14.3-all.zip.sha256
-OFFICIAL_DISTRIBUTION_SHA256 = "ed1a8d686605fd7c23bdf62c7fc7add1c5b23b2bbc3721e661934ef4a4911d7c"
+GRADLE_VERSION = "9.8.2"
+# https://services.gradle.org/distributions/gradle-9.8.2-wrapper.jar.sha256
+OFFICIAL_WRAPPER_JAR_SHA256 = "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
+# https://services.gradle.org/distributions/gradle-9.8.2-all.zip.sha256
+OFFICIAL_DISTRIBUTION_SHA256 = "a1bb7e9651ef09e4cd9a62d471564e0ee23b5757e5f21fd7358d7cfc21018fdf"
 
 
 def _properties() -> dict[str, str]:
