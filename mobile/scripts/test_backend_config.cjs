@@ -91,6 +91,22 @@ try {
   assert.equal(typeof capacitorConfig.android, "object");
   assert.equal(JSON.stringify(capacitorConfig).includes("SET-YOUR-BACKEND-HOST"), false);
 
+  // Capacitor 9 sync turns server.cleartext into cleartext for every Android host.
+  // Loopback HTTP is already allowed by network_security_config.xml's domain-config.
+  const loopbackProbe = spawnSync(
+    process.execPath,
+    ["-e", "process.stdout.write(JSON.stringify(require('./capacitor.config.js')))"],
+    {
+      cwd: path.resolve(__dirname, ".."),
+      encoding: "utf8",
+      env: { ...process.env, AUTOPILOT_BACKEND_URL: "http://127.0.0.1:8000" },
+    },
+  );
+  assert.equal(loopbackProbe.status, 0, loopbackProbe.stderr);
+  const loopbackConfig = JSON.parse(loopbackProbe.stdout);
+  assert.equal(loopbackConfig.server.url, "http://127.0.0.1:8000");
+  assert.equal(loopbackConfig.server.cleartext, false);
+
   resetLocalBackendUrl(tempFile);
   assert.equal(fs.existsSync(tempFile), false);
   console.log(
