@@ -3,7 +3,7 @@
 -r requirements.txt
 pytest==9.2.0
 httpx==0.29.0
-PyYAML==6.0.4
+PyYAML==6.0.5
 numpy==2.5.5
 opencv-python==5.1.0.95
 pillow==13.0.0
