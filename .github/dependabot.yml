@@ -1,18 +1,20 @@
 # Standard automation onboarding (PR-Janitor). Keep Python, npm and GitHub Actions current.
 # Modeled on arch-line-weights/.github/dependabot.yml.
 version: 2
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: "monthly"
 updates:
   - package-ecosystem: "pip"
     directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
   - package-ecosystem: "npm"
     directory: "/mobile"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
