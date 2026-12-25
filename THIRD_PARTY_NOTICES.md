@@ -41,7 +41,7 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | httpcore | 1.0.9 | BSD-3-Clause |
 | httpcore2 | 2.13.0 | BSD-3-Clause |
 | httptools | 0.8.0 | MIT |
-| httpx | 0.28.1 | BSD License |
+| httpx | 0.29.0 | BSD License |
 | httpx-sse | 0.4.3 | MIT |
 | httpx2 | 2.13.0 | BSD-3-Clause |
 | idna | 3.18 | BSD-3-Clause |
@@ -52,8 +52,8 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | mcp | 2.3.0 | MIT License |
 | mcp-types | 2.3.0 | MIT License |
 | mdurl | 0.1.2 | MIT License |
-| numpy | 2.5.4 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
-| opencv-python | 5.0.0.93 | Apache Software License |
+| numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
+| opencv-python | 5.1.0.95 | Apache Software License |
 | opentelemetry-api | 1.45.2 | Apache-2.0 |
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause |
 | pillow | 13.0.0 | MIT-CMU |
@@ -67,7 +67,7 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | pytest | 9.2.0 | MIT |
 | python-dotenv | 1.2.2 | BSD-3-Clause |
 | python-multipart | 0.0.32 | Apache-2.0 |
-| PyYAML | 6.0.3 | MIT License |
+| PyYAML | 6.0.4 | MIT License |
 | referencing | 0.37.0 | MIT |
 | rich | 15.0.0 | MIT License |
 | rpds-py | 2026.5.1 | MIT |
@@ -123,7 +123,7 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | color-convert | 2.0.1 | MIT | development |
 | color-name | 1.1.4 | MIT | development |
 | commander | 12.1.0 | MIT | development |
-| cross-spawn | 7.0.6 | MIT | development |
+| cross-spawn | 7.1.2 | MIT | development |
 | debug | 4.4.3 | MIT | development |
 | define-lazy-prop | 2.0.0 | MIT | development |
 | elementtree | 0.1.7 | Apache-2.0 | development |
@@ -144,7 +144,7 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | kleur | 3.0.3 | MIT | development |
 | kleur | 4.1.5 | MIT | development |
 | lru-cache | 11.5.3 | BlueOak-1.0.0 | development |
-| minimatch | 11.0.8 | BlueOak-1.0.0 | development |
+| minimatch | 11.0.10 | BlueOak-1.0.0 | development |
 | minipass | 7.1.3 | BlueOak-1.0.0 | development |
 | minizlib | 3.1.0 | MIT | development |
 | ms | 2.1.3 | MIT | development |
@@ -197,7 +197,7 @@ observations from an installed ML build. Re-inventory any actual ML distribution
 
 | Component | Declared requirement | Declared license |
 |---|---|---|
-| opencv-contrib-python | ==5.0.0.93 | Apache-2.0 |
+| opencv-contrib-python | ==5.1.0.95 | Apache-2.0 |
 | torch | >=2.15.0 | BSD-3-Clause |
 | torchvision | >=0.29.2 | BSD-3-Clause |
 | open_clip_torch | unpinned | MIT |
