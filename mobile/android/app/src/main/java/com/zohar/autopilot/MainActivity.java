@@ -12,22 +12,25 @@ public class MainActivity extends BridgeActivity {
     // until this is granted. The page cannot ask for it because it never loads.
     private static final String LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK";
     private static final int LOCAL_NETWORK_REQUEST = 3701;
+    private boolean localNetworkMissing;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(AutopilotMediaPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        if (Build.VERSION.SDK_INT >= 37 && checkSelfPermission(LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) {
+        localNetworkMissing = Build.VERSION.SDK_INT >= 37 && checkSelfPermission(LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED;
+        if (localNetworkMissing) {
             requestPermissions(new String[] { LOCAL_NETWORK }, LOCAL_NETWORK_REQUEST);
         }
     }
 
+    // Runs after the permission dialog closes and after a return from Settings.
     @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
-        if (requestCode == LOCAL_NETWORK_REQUEST && granted && getBridge() != null) {
+    public void onResume() {
+        super.onResume();
+        if (localNetworkMissing && checkSelfPermission(LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED && getBridge() != null) {
+            localNetworkMissing = false;
             getBridge().reload();
         }
     }

@@ -206,6 +206,9 @@ def test_android_activity_requests_local_network_and_enables_edge_to_edge() -> N
     assert "requestPermissions(" in activity
     assert "getBridge().reload()" in activity
     assert activity.index("super.onCreate") < activity.index("EdgeToEdge.enable(this)")
+    # Allowed later in Settings: coming back to the app must reload the page that failed.
+    resume = activity[activity.index("public void onResume()"):]
+    assert "checkSelfPermission(LOCAL_NETWORK)" in resume and "getBridge().reload()" in resume
     variables = (ROOT / "mobile" / "android" / "variables.gradle").read_text(encoding="utf-8")
     assert "compileSdkVersion = 37" in variables
     assert "targetSdkVersion = 37" in variables

@@ -7,6 +7,7 @@ requirements-test.txt.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from pathlib import Path
@@ -100,6 +101,19 @@ def test_notices_cover_every_top_level_test_package():
     }, f"unexpected top-level parse: {sorted(packages)}"
     missing = [p for p in sorted(packages) if _normalize(p) not in notice_text]
     assert not missing, f"THIRD_PARTY_NOTICES.md does not list: {missing}"
+
+
+def test_notices_npm_table_matches_the_mobile_lockfile():
+    """A Capacitor bump changes mobile/package-lock.json; the npm table must follow it."""
+    lock = json.loads((REPO / "mobile" / "package-lock.json").read_text())
+    locked = {(path.rsplit("node_modules/", 1)[-1], meta["version"])
+              for path, meta in lock["packages"].items() if path}
+    text = NOTICES.read_text()
+    section = text[text.index("## Installed npm packages"):]
+    section = section[: section.index("\n## ", 1)]
+    rows = set(re.findall(r"^\| (\S+) \| (\S+) \|", section, re.MULTILINE)) - {("Name", "Version")}
+    assert rows == locked, f"missing: {sorted(locked - rows)}; stale: {sorted(rows - locked)}"
+    assert f"({len(locked)} name/version entries)" in section
 
 
 def test_notices_do_not_claim_the_repo_is_unlicensed():

@@ -125,7 +125,7 @@ the backend page itself, until the app holds `ACCESS_LOCAL_NETWORK`. `MainActivi
 asks for it at first launch (Android calls it "Nearby devices") and reloads the
 page once it is allowed. If it was denied, the page shows
 `net::ERR_LOCAL_NETWORK_PERMISSION_MISSING`; allow it under Settings > Apps >
-Autopilot > Permissions > Nearby devices.
+Autopilot > Permissions > Nearby devices, and the page reloads when you switch back.
 
 Keep `server.cleartext` false in `capacitor.config.js`: Capacitor 9 sync turns it
 into cleartext for every host in `network_security_config.xml`. Loopback HTTP is

@@ -83,16 +83,16 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | watchfiles | 1.2.0 | MIT License |
 | websockets | 16.0 | BSD-3-Clause |
 
-## Installed npm packages (99 name/version entries)
+## Installed npm packages (96 name/version entries)
 
-99 installed package locations, including CLI dependencies. Repeated copies of the same name/version are listed once.
+96 installed package locations, including CLI dependencies. Repeated copies of the same name/version are listed once.
 
 | Name | Version | License metadata | Use |
 |---|---|---|---|
-| @capacitor/android | 8.6.2 | MIT | runtime |
-| @capacitor/cli | 8.6.2 | MIT | development |
-| @capacitor/core | 8.6.2 | MIT | runtime |
-| @capacitor/ios | 8.6.2 | MIT | runtime |
+| @capacitor/android | 9.2.1 | MIT | runtime |
+| @capacitor/cli | 9.2.1 | MIT | development |
+| @capacitor/core | 9.2.1 | MIT | runtime |
+| @capacitor/ios | 9.2.1 | MIT | runtime |
 | @ionic/cli-framework-output | 2.2.8 | MIT | development |
 | @ionic/utils-array | 2.1.6 | MIT | development |
 | @ionic/utils-fs | 3.1.7 | MIT | development |
@@ -101,12 +101,12 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | @ionic/utils-stream | 3.1.7 | MIT | development |
 | @ionic/utils-subprocess | 3.0.1 | MIT | development |
 | @ionic/utils-terminal | 2.3.5 | MIT | development |
-| @isaacs/fs-minipass | 4.0.1 | ISC | development |
 | @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 | development |
 | @types/fs-extra | 8.1.5 | MIT | development |
 | @types/node | 25.9.3 | MIT | development |
 | @types/slice-ansi | 4.0.0 | MIT | development |
 | @xmldom/xmldom | 0.9.12 | MIT | development |
+| agent-cli-detector | 0.1.8 | MIT | development |
 | ansi-regex | 5.0.1 | MIT | development |
 | ansi-styles | 4.3.0 | MIT | development |
 | astral-regex | 2.0.0 | MIT | development |
@@ -119,7 +119,6 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | bplist-parser | 0.3.2 | MIT | development |
 | brace-expansion | 5.0.13 | MIT | development |
 | buffer-crc32 | 0.2.13 | MIT | development |
-| chownr | 3.0.0 | BlueOak-1.0.0 | development |
 | color-convert | 2.0.1 | MIT | development |
 | color-name | 1.1.4 | MIT | development |
 | commander | 12.1.0 | MIT | development |
@@ -146,9 +145,8 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | lru-cache | 11.5.3 | BlueOak-1.0.0 | development |
 | minimatch | 11.0.8 | BlueOak-1.0.0 | development |
 | minipass | 7.1.3 | BlueOak-1.0.0 | development |
-| minizlib | 3.1.0 | MIT | development |
 | ms | 2.1.3 | MIT | development |
-| native-run | 2.0.3 | MIT | development |
+| native-run | 2.1.0 | MIT | development |
 | open | 8.4.2 | MIT | development |
 | package-json-from-dist | 1.0.1 | BlueOak-1.0.0 | development |
 | path-key | 3.1.1 | MIT | development |
@@ -170,9 +168,9 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | split2 | 4.2.0 | ISC | development |
 | stream-buffers | 2.2.0 | Unlicense | development |
 | string-width | 4.2.3 | MIT | development |
-| string_decoder | 1.3.0 | MIT | development |
+| string_decoder | 1.4.0 | MIT | development |
 | strip-ansi | 6.0.1 | MIT | development |
-| tar | 7.5.22 | BlueOak-1.0.0 | development |
+| tar | 8.2.0 | BlueOak-1.0.0 | development |
 | through2 | 4.0.2 | MIT | development |
 | tree-kill | 1.2.2 | MIT | development |
 | tslib | 2.8.1 | 0BSD | runtime |
@@ -186,7 +184,6 @@ when distributing it. The project itself is **AGPL-3.0-or-later**; see
 | xml2js | 0.6.2 | MIT | development |
 | xmlbuilder | 11.0.1 | MIT | development |
 | xmlbuilder | 15.1.1 | MIT | development |
-| yallist | 5.0.0 | BlueOak-1.0.0 | development |
 | yauzl | 2.10.0 | MIT | development |
 
 ## Optional ML environment (not installed for this snapshot)
@@ -213,16 +210,18 @@ files describe a separate historical runtime, not the current README install.
   `mobile/android/`, derive from the [iOS](https://github.com/ionic-team/capacitor/tree/8.4.2/ios-pods-template)
   and [Android](https://github.com/ionic-team/capacitor/tree/8.4.2/android-template) templates.
   Copyright (c) 2017-present Drifty Co., **MIT**. The original projects used
-  Capacitor 8.4.2; their dependencies are now 8.6.2. The complete upstream
+  Capacitor 8.4.2 and were migrated to 9.2.1 from that version's templates
+  (`App.swift`, `CapacitorView.swift`, `SceneDelegate.swift`, the Gradle files).
+  The complete upstream
   copyright and permission notice is included in
   [`third_party/capacitor/LICENSE`](third_party/capacitor/LICENSE), copied from
   the installed `@capacitor/cli` package. The four installed Capacitor packages
   carry the same MIT notice.
-- **iOS CocoaPods:** `Capacitor` and `CapacitorCordova` **8.6.2**, MIT, resolve
+- **iOS CocoaPods:** `Capacitor` **9.2.1**, MIT, resolves
   from the installed `@capacitor/ios` package; see
   [`mobile/ios/App/Podfile.lock`](mobile/ios/App/Podfile.lock). No compiled iOS
   framework inventory is claimed here.
-- **Gradle wrapper 8.14.3:** `mobile/android/gradlew`, `gradlew.bat` and
+- **Gradle wrapper 9.8.2:** `mobile/android/gradlew`, `gradlew.bat` and
   `gradle/wrapper/gradle-wrapper.jar` originate from Gradle, **Apache-2.0**.
   The scripts retain their notices and the JAR includes `META-INF/LICENSE`.
   [`tests/test_gradle_wrapper_provenance.py`](tests/test_gradle_wrapper_provenance.py)
