@@ -64,3 +64,12 @@ def test_split_puts_the_slowest_files_in_different_parts_and_covers_every_file()
         slowest = sorted(SLOW_FILE_SECONDS, key=SLOW_FILE_SECONDS.get, reverse=True)[:parts]
         assert len({assignment[path] for path in slowest}) == parts
         assert split_files(dict(reversed(counts.items())), parts) == assignment  # order-free
+
+
+def test_ci_takes_each_part_from_the_matrix_so_none_is_left_out():
+    """job-index runs 0..total-1; a hand-written index list could skip a part unnoticed."""
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    run = 'bash scripts/test_safe.sh "--test-part=${{ strategy.job-index }}/${{ strategy.job-total }}"'
+    assert ci.count(run) == 1
+    assert ci.count("bash scripts/test_safe.sh") == 1  # no unsplit or second copy of the gate
+    assert "needs: test-safe-part" in ci and 'test "$RESULT" = success' in ci

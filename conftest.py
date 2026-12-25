@@ -27,6 +27,7 @@ SLOW_FILE_SECONDS = {
     "tests/test_focus_bracket.py": 10,
     "tests/test_panorama_session.py": 10,
     "tests/test_cm5_bringup.py": 10,
+    "tests/test_ci_parts.py": 5,
 }
 SECONDS_PER_OTHER_TEST = 0.05
 

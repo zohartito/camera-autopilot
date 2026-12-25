@@ -16,13 +16,13 @@ permissions:
 
 jobs:
   test-safe-part:
-    name: test-safe (part ${{ matrix.part }})
+    name: test-safe (--test-part=${{ strategy.job-index }}/${{ strategy.job-total }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        part: [1, 2, 3, 4]  # only the count matters: job-index picks the part
     env:
       CAMERA_ENGINE: mock
       OLLAMA_HOST: http://127.0.0.1:1
