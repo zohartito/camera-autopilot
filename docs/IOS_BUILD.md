@@ -20,6 +20,11 @@ Verified on July 27, 2026:
 | WebView backend load | Passing (`GET /` returned 200) |
 | npm dependency audit | Passing (0 vulnerabilities) |
 
+Since December 2026 the project is on Capacitor 9.2.1, which needs Node 24 or
+newer, Xcode 27 or newer and an iOS 16.0 deployment target. The app now starts
+from a SwiftUI `App.swift`; `CapacitorView` hosts `AutopilotViewController`, which
+registers `AutopilotMedia`. The table above has not been re-run on Capacitor 9.
+
 The scripts discover Xcode in `/Applications`, `~/Applications`, or
 `~/Downloads`, so the system-wide `xcode-select` value does not need to change.
 

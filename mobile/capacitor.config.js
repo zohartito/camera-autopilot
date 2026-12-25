@@ -7,7 +7,9 @@ const config = {
   appId: "com.zohar.autopilot",
   appName: "Autopilot",
   webDir: "../backend/web",
-  server: serverConfigFor(backend.url),
+  // Capacitor 9 sync turns server.cleartext into cleartext for every Android host.
+  // Loopback HTTP is allowed by network_security_config.xml; iOS uses ATS instead.
+  server: { ...serverConfigFor(backend.url), cleartext: false },
   ios: {
     contentInset: "never",
   },

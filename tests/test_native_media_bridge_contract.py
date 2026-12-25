@@ -6,6 +6,7 @@ This does not build or run an Android app.
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -13,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CLIENT = ROOT / "backend" / "web" / "client.js"
 REVIEW = ROOT / "backend" / "web" / "review.html"
 IOS_PLUGIN = ROOT / "mobile" / "ios" / "App" / "App" / "AppDelegate.swift"
+IOS_APP = ROOT / "mobile" / "ios" / "App" / "App"
+IOS_PROJECT = ROOT / "mobile" / "ios" / "App" / "App.xcodeproj" / "project.pbxproj"
 ANDROID_PLUGIN = ROOT / "mobile" / "android" / "app" / "src" / "main" / "java" / "com" / "zohar" / "autopilot" / "AutopilotMediaPlugin.java"
 ANDROID_GATE = ROOT / "mobile" / "android" / "app" / "src" / "main" / "java" / "com" / "zohar" / "autopilot" / "JpegGate.java"
 ANDROID_ACTIVITY = ROOT / "mobile" / "android" / "app" / "src" / "main" / "java" / "com" / "zohar" / "autopilot" / "MainActivity.java"
@@ -114,7 +117,20 @@ def test_android_manifest_has_no_broad_storage_and_debug_user_ca() -> None:
 
 def test_no_third_party_media_plugin_and_no_hosted_gradle() -> None:
     package = PACKAGE_JSON.read_text(encoding="utf-8")
-    assert '"@capacitor/android": "8.6.2"' in package
+    manifest = json.loads(package)
+    capacitor = {
+        name: version
+        for section in ("dependencies", "devDependencies")
+        for name, version in manifest.get(section, {}).items()
+        if name.startswith("@capacitor/")
+    }
+    # One framework, one exact version: a lone bump of any of the four must fail here.
+    assert capacitor == {
+        "@capacitor/android": "9.2.1",
+        "@capacitor/cli": "9.2.1",
+        "@capacitor/core": "9.2.1",
+        "@capacitor/ios": "9.2.1",
+    }
     assert "@capacitor/share" not in package
     assert "@capacitor-community/media" not in package
     gitignore = (ROOT / "mobile" / ".gitignore").read_text(encoding="utf-8")
@@ -178,3 +194,54 @@ def test_android_share_chooser_result_is_completion_unknown() -> None:
     assert "3600_000L" in plugin
     swift = IOS_PLUGIN.read_text(encoding="utf-8")
     assert 'call.resolve(["shared": completed, "cancelled": !completed])' in swift
+
+
+def test_android_activity_requests_local_network_and_enables_edge_to_edge() -> None:
+    """Capacitor 9 targets API 37: Android 17 blocks LAN hosts, including server.url, until granted."""
+    manifest = ANDROID_MANIFEST.read_text(encoding="utf-8")
+    activity = ANDROID_ACTIVITY.read_text(encoding="utf-8")
+    assert '<uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />' in manifest
+    assert '"android.permission.ACCESS_LOCAL_NETWORK"' in activity
+    assert "Build.VERSION.SDK_INT >= 37" in activity
+    assert "requestPermissions(" in activity
+    assert "getBridge().reload()" in activity
+    assert activity.index("super.onCreate") < activity.index("EdgeToEdge.enable(this)")
+    # Allowed later in Settings: coming back to the app must reload the page that failed.
+    resume = activity[activity.index("public void onResume()"):]
+    assert "checkSelfPermission(LOCAL_NETWORK)" in resume and "getBridge().reload()" in resume
+    variables = (ROOT / "mobile" / "android" / "variables.gradle").read_text(encoding="utf-8")
+    assert "compileSdkVersion = 37" in variables
+    assert "targetSdkVersion = 37" in variables
+    build = (ROOT / "mobile" / "android" / "app" / "build.gradle").read_text(encoding="utf-8")
+    settings = (ROOT / "mobile" / "android" / "settings.gradle").read_text(encoding="utf-8")
+    assert "capacitor-cordova-android-plugins" not in build + settings
+    assert "proguard-android-optimize.txt" in build
+    # `cap sync` with server.cleartext rewrites this; the committed file stays loopback-only.
+    network = ANDROID_NETWORK.read_text(encoding="utf-8")
+    assert '<base-config cleartextTrafficPermitted="false">' in network
+    assert "capacitor:cleartext" not in network
+
+
+def test_ios_swiftui_entry_point_hosts_the_plugin_controller() -> None:
+    """Capacitor 9 boots from App.swift; the media plugin must still be registered."""
+    app = (IOS_APP / "App.swift").read_text(encoding="utf-8")
+    view = (IOS_APP / "CapacitorView.swift").read_text(encoding="utf-8")
+    scene = (IOS_APP / "SceneDelegate.swift").read_text(encoding="utf-8")
+    delegate = IOS_PLUGIN.read_text(encoding="utf-8")
+    plist = (IOS_APP / "Info.plist").read_text(encoding="utf-8")
+    project = IOS_PROJECT.read_text(encoding="utf-8")
+    assert "@main" in app and "@UIApplicationDelegateAdaptor(AppDelegate.self)" in app
+    assert "AutopilotViewController()" in view
+    assert "bridge?.registerPluginInstance(AutopilotMediaPlugin())" in delegate
+    assert "@UIApplicationMain" not in delegate and "@main" not in delegate
+    assert "class AppDelegate: NSObject, UIApplicationDelegate" in delegate
+    assert "func scene(" not in scene + delegate  # URL handlers here would starve .onOpenURL
+    assert "UISceneStoryboardFile" not in plist and "UIMainStoryboardFile" not in plist
+    assert not (IOS_APP / "Base.lproj" / "Main.storyboard").exists()
+    assert "Main.storyboard" not in project
+    for name in ("App.swift", "CapacitorView.swift", "SceneDelegate.swift"):
+        assert f"{name} in Sources" in project
+    targets = set(re.findall(r"IPHONEOS_DEPLOYMENT_TARGET = ([0-9.]+);", project))
+    assert targets == {"16.0"}
+    podfile = (IOS_APP.parent / "Podfile").read_text(encoding="utf-8")
+    assert "platform :ios, '16.0'" in podfile
