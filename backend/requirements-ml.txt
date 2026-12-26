@@ -21,7 +21,7 @@ pillow==13.0.0
 # Optional CLIP taste-retrieval layer (embed_index.py); these declarations are not a GPU lock.
 # setup_venv.sh is retired. The supported README Quickstart uses requirements-test.lock
 # without GPU/CLIP; a separate GPU environment needs platform-specific dependency review.
-torch>=2.15.0
+torch>=2.16.0
 torchvision>=0.29.2
 open_clip_torch
 
