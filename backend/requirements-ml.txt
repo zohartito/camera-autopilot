@@ -26,4 +26,4 @@ torchvision>=0.29.2
 open_clip_torch
 
 # MCP server API used by server.py; keep the ML lane on the same major as the main lock.
-mcp[cli]==2.3.0
+mcp[cli]==2.4.1
