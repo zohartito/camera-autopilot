@@ -4,6 +4,6 @@
 pytest==9.2.0
 httpx==0.29.0
 PyYAML==6.0.5
-numpy==2.5.5
+numpy==2.6.0
 opencv-python==5.1.0.95
 pillow==13.0.0
